@@ -2,6 +2,7 @@
 
 namespace ICanBoogie\MessageBus;
 
+use DomainException;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -50,6 +51,27 @@ final class DispatcherWithHandlerProviderTest extends TestCase
 
         $stu = $this->makeSUT();
         $this->assertSame($result, $stu->dispatch($this->message));
+    }
+
+    public function testPassOnHandlerException(): void
+    {
+        $exception = new DomainException();
+
+        $this->handlerProvider
+            ->expects($this->once())
+            ->method('getHandlerForMessage')
+            ->with($this->message)
+            ->willReturn(fn() => throw $exception);
+
+        $stu = $this->makeSUT();
+
+        // PHPStan reports this catch as dead if the contract doesn't declare the exception.
+        try {
+            $stu->dispatch($this->message);
+            $this->fail("Expected the handler exception");
+        } catch (DomainException $actual) {
+            $this->assertSame($exception, $actual);
+        }
     }
 
     private function makeSUT(): Dispatcher

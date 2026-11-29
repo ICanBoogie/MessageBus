@@ -22,6 +22,9 @@ None
 
 ### Other Changes
 
+- `Dispatcher::dispatch()` and `RestrictedDispatcher::dispatch()` declare `@throws Throwable`,
+  because they pass on whatever the handler throws. Static analyzers no longer report catching a
+  handler exception as dead code.
 - Replaced PHP Code Sniffer with PHP-CS-Fixer.
 - `MessageBusPassWithAttributes` autowires the handlers and voters it defines.
 - `MessageBusPassWithAttributes` does nothing when olvlvl/composer-attribute-collector is not

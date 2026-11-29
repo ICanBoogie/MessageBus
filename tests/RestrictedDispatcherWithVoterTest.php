@@ -2,6 +2,7 @@
 
 namespace ICanBoogie\MessageBus;
 
+use DomainException;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
@@ -67,6 +68,32 @@ final class RestrictedDispatcherWithVoterTest extends TestCase
             $result,
             $this->makeSUT()->dispatch($this->message, $this->context)
         );
+    }
+
+    public function testPassOnInnerDispatcherException(): void
+    {
+        $exception = new DomainException();
+
+        $this->voter
+            ->expects($this->once())
+            ->method('isGranted')
+            ->with($this->message, $this->context)
+            ->willReturn(true);
+        $this->innerDispatcher
+            ->expects($this->once())
+            ->method('dispatch')
+            ->with($this->message)
+            ->willThrowException($exception);
+
+        $sut = $this->makeSUT();
+
+        // PHPStan reports this catch as dead if the contract doesn't declare the exception.
+        try {
+            $sut->dispatch($this->message, $this->context);
+            $this->fail("Expected the inner dispatcher exception");
+        } catch (DomainException $actual) {
+            $this->assertSame($exception, $actual);
+        }
     }
 
     private function makeSUT(): RestrictedDispatcher

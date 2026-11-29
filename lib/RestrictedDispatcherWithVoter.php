@@ -13,9 +13,6 @@ final class RestrictedDispatcherWithVoter implements RestrictedDispatcher
     ) {
     }
 
-    /**
-     * @throws PermissionNotGranted
-     */
     public function dispatch(object $message, Context $context): mixed
     {
         $this->voter->isGranted($message, $context) or throw new PermissionNotGranted($message, $context);

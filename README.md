@@ -28,6 +28,9 @@ namespace ICanBoogie\MessageBus;
 $result = $dispatcher->dispatch($message);
 ```
 
+A [HandlerNotFound][] exception is thrown if the message has no handler. Exceptions thrown by the
+handler are not caught, you can catch them around `dispatch()`.
+
 
 
 #### Installation
@@ -423,6 +426,7 @@ Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
 
 [`services.yaml`]:                     lib/Symfony/services.yaml
 [Dispatcher]:                          lib/Dispatcher.php
+[HandlerNotFound]:                     lib/HandlerNotFound.php
 [HandlerProvider]:                     lib/HandlerProvider.php
 [MessageBusPass]:                      lib/Symfony/MessageBusPass.php
 [PSR\HandlerProviderWithContainer]:    lib/PSR/HandlerProviderWithContainer.php
