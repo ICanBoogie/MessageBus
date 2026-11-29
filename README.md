@@ -267,7 +267,13 @@ final class CanWriteMenu
 ```
 
 You just need to add the compiler pass [MessagePubPassWithAttributes](lib/Symfony/MessageBusPassWithAttributes.php)
-before [MessageBusPass](lib/Symfony/MessageBusPass.php):
+before [MessageBusPass](lib/Symfony/MessageBusPass.php). It does nothing if the plugin isn't
+installed.
+
+The services that have these attributes are registered and autowired. A service that is already
+defined, in YAML for instance, keeps its definition, the tags are added to it. A configured handler
+or voter tag takes precedence over the attribute. The permissions of the message are added to the
+configured ones.
 
 ```php
 <?php

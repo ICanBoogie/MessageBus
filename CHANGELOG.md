@@ -12,7 +12,7 @@
 
 ### Backward Incompatible Changes
 
-None
+- `MessageBusPassWithAttributes` no longer replaces the services that are already defined: they keep their definition, the tags are added to it. A configured handler or voter tag takes precedence over the attribute.
 
 ### Deprecated Features
 
@@ -21,7 +21,8 @@ None
 ### Other Changes
 
 - Replaced PHP Code Sniffer with PHP-CS-Fixer.
-- `MessageBusPassWithAttributes` autowires the handlers it defines.
+- `MessageBusPassWithAttributes` autowires the handlers and voters it defines.
+- `MessageBusPassWithAttributes` does nothing when olvlvl/composer-attribute-collector is not installed, instead of failing.
 - Tooling updated: PHPUnit 13.4, PHPStan 2.3, CI tests the lowest and the latest dependencies.
 - Require `composer/pcre` ^3.2 for development, to avoid the PHP 8.4 deprecations of the older versions that `composer/class-map-generator` allows.
 
