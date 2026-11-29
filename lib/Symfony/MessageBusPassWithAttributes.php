@@ -67,7 +67,8 @@ final class MessageBusPassWithAttributes implements CompilerPassInterface
 
             // The configured message may differ from the one of the handler. If it's missing, MessageBusPass fails.
             /** @var string $message */
-            $message = $definition->getTag($this->tagForHandler)[0][$this->attributeForMessage] ?? ''; // @phpstan-ignore offsetAccess.nonOffsetAccessible
+            // @phpstan-ignore offsetAccess.nonOffsetAccessible
+            $message = $definition->getTag($this->tagForHandler)[0][$this->attributeForMessage] ?? '';
 
             $configured = array_column($definition->getTag($this->tagForPermission), $this->attributeForPermission);
 
